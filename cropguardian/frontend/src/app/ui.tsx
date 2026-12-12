@@ -1,10 +1,18 @@
 import { forwardRef, useId, type InputHTMLAttributes, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Moon, Sun } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Moon, Sun, BookOpen, LayoutDashboard, ShieldCheck, LogOut } from 'lucide-react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { LogoMark } from '../components/illustrations'
+import { FARMER_TABS } from '../components/nav/farmerTabs'
+import {
+  AtmosphericGradient,
+  BotanicalGrowth,
+  LivingFieldContours,
+  MotionToggle,
+} from '../components/app/LivingEarth'
 import { AppBackdrop } from '../components/app/AppBackdrop'
 import { AnimatedOutlet } from '../components/app/PageTransition'
-import { useUiPrefs } from '../lib/uiPrefs'
+import { useUiPrefs, setPrefs } from '../lib/uiPrefs'
 import { messageFor } from '../lib/errors'
 import { isDemo } from '../lib/authApi'
 import { ApiError } from '../lib/api'
@@ -116,6 +124,7 @@ export function LanguageToggle() {
             if (!isLocale(locale)) return
             void i18n.changeLanguage(locale)
             setDocumentLocale(locale)
+            setPrefs({ locale })
           }}
         >
           {locale === 'bn' ? 'বাংলা' : 'EN'}
@@ -170,39 +179,151 @@ export function ThemeToggle() {
 export function Shell() {
   const { t } = useTranslation()
   const { state, signOut } = useAuth()
+  const { pathname } = useLocation()
+  const farmer = pathname.startsWith('/app')
+  const staff = pathname === '/review' || pathname === '/admin'
+  const landing = pathname === '/'
+  const auth = [
+    '/login',
+    '/staff',
+    '/register',
+    '/verify',
+    '/forgot-password',
+    '/reset-password',
+    '/accept-invite',
+    '/login/totp',
+    '/setup-2fa',
+    '/demo',
+  ].includes(pathname)
+  const sidebar = farmer || staff
   return (
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-surface focus:p-2"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-3"
       >
         {t('common.skipToContent')}
       </a>
       <AppBackdrop />
       <DemoRibbon />
-      <div className="cg-glass sticky top-0 z-30">
-        <header className="mx-auto flex max-w-md items-center justify-between gap-1.5 px-4 py-3">
-          <Link to="/" className="text-lg font-semibold text-primary">
+      <header className="earth-header">
+        <div className="earth-header-inner">
+          <Link to="/" className="earth-brand">
+            <LogoMark />
             {t('app.name')}
           </Link>
-          <div className="flex items-center gap-2">
+          {!state?.authenticated ? (
+            <nav className="earth-public-links" aria-label={t('navShell.main')}>
+              <a href="/#how">{t('nav.howItWorks')}</a>
+              <Link to="/trust">{t('cg.more.trust')}</Link>
+              <Link to="/demo">{t('nav.tryDemo')}</Link>
+            </nav>
+          ) : null}
+          <div className="earth-header-actions">
             <ThemeToggle />
             <LanguageToggle />
             {state?.authenticated ? (
               <button
-                type="button"
-                className="min-h-[44px] whitespace-nowrap rounded-md border border-border px-2"
+                className="earth-header-signout min-h-[48px] rounded-md border border-border px-3"
                 onClick={() => void signOut()}
+                aria-label={t('auth.logout')}
               >
-                {t('auth.logout')}
+                <LogOut className="h-5 w-5" aria-hidden="true" />
               </button>
-            ) : null}
+            ) : (
+              <Link
+                className="hidden min-h-[48px] items-center rounded-md bg-primary px-4 text-primary-on sm:flex"
+                to="/login"
+              >
+                {t('nav.signIn')}
+              </Link>
+            )}
           </div>
-        </header>
+        </div>
+      </header>
+      <div className={sidebar ? 'earth-workspace' : undefined}>
+        {sidebar ? (
+          <aside className="earth-sidebar">
+            <nav aria-label={t('navShell.main')}>
+              {farmer ? (
+                FARMER_TABS.map(({ to, end, icon: Icon, label }) => (
+                  <NavLink key={to} to={to} end={end}>
+                    <Icon aria-hidden="true" />
+                    {t(label)}
+                  </NavLink>
+                ))
+              ) : (
+                <>
+                  {state?.role?.includes('ADMIN') ? (
+                    <NavLink to="/admin">
+                      <LayoutDashboard aria-hidden="true" />
+                      {t('home.admin')}
+                    </NavLink>
+                  ) : null}
+                  {state?.role?.includes('REVIEWER') ? (
+                    <NavLink to="/review">
+                      <ShieldCheck aria-hidden="true" />
+                      {t('cg.review.title')}
+                    </NavLink>
+                  ) : null}
+                </>
+              )}
+              <NavLink to="/trust">
+                <BookOpen aria-hidden="true" />
+                {t('cg.more.trust')}
+              </NavLink>
+              <MotionToggle />
+            </nav>
+          </aside>
+        ) : null}
+        <main
+          id="main"
+          className={
+            auth
+              ? 'earth-main-auth'
+              : `earth-main ${landing ? 'earth-main-public' : ''} ${farmer ? 'earth-main-farmer' : ''}`
+          }
+        >
+          {auth ? (
+            <>
+              <AtmosphericGradient className="earth-auth-story">
+                <LivingFieldContours />
+                <BotanicalGrowth />
+                <h2>{t('earth.authTitle')}</h2>
+                <p>{t('earth.authBody')}</p>
+              </AtmosphericGradient>
+              <div className="earth-auth-form">
+                <AnimatedOutlet depth="page" />
+              </div>
+            </>
+          ) : (
+            <AnimatedOutlet depth="section" />
+          )}
+        </main>
       </div>
-      <main id="main" className="mx-auto max-w-md px-4 pb-12 pt-2">
-        <AnimatedOutlet depth="section" />
-      </main>
+      {!farmer ? (
+        <footer className="earth-footer">
+          <LivingFieldContours />
+          <div className="earth-footer-content">
+            <div>
+              <Link className="flex items-center gap-2 font-semibold" to="/">
+                <LogoMark className="h-8 w-8" />
+                {t('app.name')}
+              </Link>
+              <p className="mt-3">{t('earth.footer')}</p>
+            </div>
+            <div>
+              <Link to="/trust">{t('cg.more.trust')}</Link>
+              <p className="mt-3">
+                <a href="/media/credits.html">{t('earth.credits')}</a>
+              </p>
+              <div className="mt-4">
+                <MotionToggle />
+              </div>
+            </div>
+          </div>
+        </footer>
+      ) : null}
     </>
   )
 }

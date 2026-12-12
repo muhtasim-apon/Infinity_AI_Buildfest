@@ -586,5 +586,65 @@
       "toDark": "Switch to dark mode",
       "toLight": "Switch to light mode"
     }
+  },
+  "earth": {
+    "tagline": "Rooted in the land. Beside the farmer.",
+    "heroTitle": "Intelligence that cares for every harvest.",
+    "heroBody": "Photograph a rice leaf. Understand possible disease, read guidance in Bangla and stay informed about alerts in your area.",
+    "scanCta": "Check a rice leaf",
+    "cited": "Guidance with published sources",
+    "offline": "Save photos while offline",
+    "howTitle": "One photograph. A clearer next step.",
+    "howBody": "Start right where you are, in the field. Three simple steps to guidance for your rice.",
+    "steps": {
+      "photo": {
+        "title": "Photograph a leaf",
+        "body": "Take a clear photo of a single rice leaf in good light, or choose one from your gallery."
+      },
+      "understand": {
+        "title": "Understand the result",
+        "body": "See the possible disease. When the model is unsure, the app says so and offers retake guidance."
+      },
+      "act": {
+        "title": "Read cited guidance",
+        "body": "Read published agricultural guidance in Bangla. Contact your local agriculture office when needed."
+      }
+    },
+    "networkTitle": "From a field report to an area alert.",
+    "networkBody": "Multiple disease reports in one area create an alert draft. A reviewer must approve it before farmers see it. These are possible outbreaks, not confirmed evidence.",
+    "demoTitle": "See how it works, before you begin.",
+    "demoBody": "Explore submitting a photo, reading a result and reviewing alerts with a demo account. Try your own leaf; results are not prewritten.",
+    "trustTitle": "Clear about our sources. Honest about our limits.",
+    "trustBody": "Designed to support a farmer’s decisions. Sources, limitations and uncertainty stay visible throughout.",
+    "trust": {
+      "uncertainty": "Model confidence does not guarantee correctness. Uncertain results do not name a disease.",
+      "privacy": "Leaf photos are not retained on the server. Location is limited to the division you choose.",
+      "sources": "Guidance comes from published BRRI material. Advice has not yet been reviewed by an agronomist."
+    },
+    "closingTitle": "Towards a healthier harvest, together.",
+    "closingBody": "Start caring for your rice with one clear photograph.",
+    "authTitle": "Your companion in caring for crops.",
+    "authBody": "Photos, cited guidance and area alerts. Together in one place, in Bangla.",
+    "footer": "For rice farmers in Bangladesh. Published guidance to support decisions; not a substitute for an agronomist.",
+    "credits": "Photography and asset credits",
+    "motionPause": "Pause animation",
+    "motionResume": "Enable animation",
+    "farmerIntro": "How would you like to care for your rice today?",
+    "scanTitle": "Noticed a change in your rice leaves?",
+    "scanBody": "Share a clear photograph. Learn about possible disease and next steps.",
+    "guidance": "Knowledge sources",
+    "accessibility": "Make it comfortable",
+    "motion": "Screen animation",
+    "textSize": "Text size",
+    "text100": "Standard",
+    "text115": "Large",
+    "text130": "Larger",
+    "adminIntro": "An overview of reports, uncertainty and approved alerts in your workspace.",
+    "staffWindow": "Photo analysis over the last 30 days",
+    "staffLimits": "These are submitted photo counts, not measurements of field disease prevalence or confirmed outbreaks.",
+    "drafts": "Awaiting approval",
+    "approved": "Approved alerts",
+    "account": "Account and security",
+    "noPhoto": "For privacy, this photo was not retained on the server."
   }
 }

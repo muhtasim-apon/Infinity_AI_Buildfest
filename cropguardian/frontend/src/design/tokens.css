@@ -3,26 +3,26 @@
    theme via [data-theme]. */
 :root,
 :root[data-theme='light'] {
-  --bg: #f6f8f3;
-  --surface: #ffffff;
-  --surface-2: #eef3e8;
-  --border: #d9e2d2;
-  --text: #12201a;
-  --text-muted: #4a5a50;
-  --text-subtle: #657569;
-  --primary: #166534;
-  --primary-hover: #14532d;
-  --primary-soft: #e6f2e8;
-  --on-primary: #ffffff;
-  --accent: #a16207;
-  --accent-bg: #fef7e0;
-  --sky: #0e7490;
+  --bg: #eaf0e5;
+  --surface: #f7f6ef;
+  --surface-2: #dce9e5;
+  --border: #b9ccbd;
+  --text: #14231f;
+  --text-muted: #42594d;
+  --text-subtle: #526457;
+  --primary: #246b50;
+  --primary-hover: #102d26;
+  --primary-soft: #dce9e5;
+  --on-primary: #f7f6ef;
+  --accent: #795613;
+  --accent-bg: #f3e5c6;
+  --sky: #286779;
   --sky-bg: #ecfeff;
-  --success: #15803d;
+  --success: #237a4b;
   --success-bg: #f0fdf4;
-  --warning: #b45309;
+  --warning: #855711;
   --warning-bg: #fffbeb;
-  --danger: #b91c1c;
+  --danger: #a13636;
   --danger-bg: #fef2f2;
   --simulated: #6d28d9;
   --simulated-bg: #f5f3ff;
@@ -34,14 +34,14 @@
   --disease-5: #0072b2;
   --disease-6: #cc79a7;
   --disease-7: #8c7b00;
-  --risk-low: #15803d;
-  --risk-medium: #b45309;
-  --risk-high: #b91c1c;
+  --risk-low: #237a4b;
+  --risk-medium: #855711;
+  --risk-high: #a13636;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
   --shadow-xs: 0 1px 2px rgb(18 32 26 / 0.05);
   --shadow-sm: 0 1px 3px rgb(18 32 26 / 0.08);
   --shadow-md: 0 4px 12px rgb(18 32 26 / 0.1);
@@ -63,8 +63,8 @@
   --shimmer-duration: 1.4s;
   --breathe-duration: 2.4s;
 
-  --font-bn: 'Noto Sans Bengali', 'Inter', system-ui, sans-serif;
-  --font-latin: 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+  --font-bn: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
+  --font-latin: 'Inter', 'Hind Siliguri', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   color-scheme: light;
 }
@@ -131,4 +131,24 @@
   --shadow-md: none;
   --shadow-lg: none;
   color-scheme: dark;
+}
+
+/* Bengal Harvest brand anchors; semantic text tones above are contrast-adjusted. */
+:root {
+  --canopy-deep: #102d26;
+  --paddy: #246b50;
+  --young-rice: #91b77b;
+  --harvest-gold: #d6ac58;
+  --ivory: #f7f6ef;
+  --earth: #59483b;
+  --river-mist: #dce9e5;
+  --obsidian: #14231f;
+  --canopy: linear-gradient(135deg, #102d26, #246b50 55%, #43866a);
+  --mist: linear-gradient(145deg, #f7f6ef, #dce9e5 55%, #c2d5b5);
+  --harvest: linear-gradient(135deg, #f7f6ef, #e8d8b0 60%, #d6ac58);
+  --intelligence: radial-gradient(ellipse at 65% 40%, #287d70, #17483d 45%, #101f1b);
+  --dawn: linear-gradient(135deg, #d6ac58, #f3e5c6 50%, #f7f6ef);
+  --font-heading: 'Manrope', 'Hind Siliguri', sans-serif;
+  --duration-ambient: 24s;
+  --duration-pulse: 1200ms;
 }

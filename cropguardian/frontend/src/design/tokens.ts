@@ -5,26 +5,26 @@
  */
 
 export const lightTheme = {
-  bg: '#F6F8F3',
-  surface: '#FFFFFF',
-  surface2: '#EEF3E8',
-  border: '#D9E2D2',
-  text: '#12201A',
-  textMuted: '#4A5A50',
-  textSubtle: '#657569',
-  primary: '#166534',
-  primaryHover: '#14532D',
-  primarySoft: '#E6F2E8',
-  onPrimary: '#FFFFFF',
-  accent: '#A16207',
-  accentBg: '#FEF7E0',
-  sky: '#0E7490',
+  bg: '#EAF0E5',
+  surface: '#F7F6EF',
+  surface2: '#DCE9E5',
+  border: '#B9CCBD',
+  text: '#14231F',
+  textMuted: '#42594D',
+  textSubtle: '#526457',
+  primary: '#246B50',
+  primaryHover: '#102D26',
+  primarySoft: '#DCE9E5',
+  onPrimary: '#F7F6EF',
+  accent: '#795613',
+  accentBg: '#F3E5C6',
+  sky: '#286779',
   skyBg: '#ECFEFF',
-  success: '#15803D',
+  success: '#237A4B',
   successBg: '#F0FDF4',
-  warning: '#B45309',
+  warning: '#855711',
   warningBg: '#FFFBEB',
-  danger: '#B91C1C',
+  danger: '#A13636',
   dangerBg: '#FEF2F2',
   simulated: '#6D28D9',
   simulatedBg: '#F5F3FF',
@@ -72,11 +72,11 @@ export const diseaseColours = [
   '#8C7B00',
 ] as const
 
-export const risk = { low: '#15803D', medium: '#B45309', high: '#B91C1C' } as const
+export const risk = { low: '#237A4B', medium: '#855711', high: '#A13636' } as const
 
 /** Spacing on a 4 px grid, in px. */
 export const space = [4, 8, 12, 16, 20, 24, 32, 40, 48, 64] as const
-export const radius = { sm: 6, md: 10, lg: 14, xl: 20 } as const
+export const radius = { sm: 8, md: 12, lg: 20, xl: 24 } as const
 
 /** Type scale [size px, line-height px] for Latin; Bangla adds +2 px and x1.15 line-height. */
 export const typeScale = [

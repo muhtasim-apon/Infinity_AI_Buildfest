@@ -7,6 +7,7 @@ import { useKbSources } from '../../features/scans/api'
 import { formatNumber } from '../../lib/format'
 import { isLocale } from '../../i18n'
 import { ApiError } from '../../lib/api'
+import { BotanicalGrowth } from '../../components/app/LivingEarth'
 
 const HONESTY_KEYS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const
 
@@ -19,8 +20,11 @@ export function TrustPage() {
 
   return (
     <section className="space-y-4">
-      <h1 className="text-2xl font-semibold">{t('cg.trust.title')}</h1>
-      <p className="text-muted">{t('cg.trust.intro')}</p>
+      <header className="earth-harvest-header">
+        <BotanicalGrowth />
+        <h1 className="text-2xl font-semibold">{t('cg.trust.title')}</h1>
+        <p className="mt-3">{t('cg.trust.intro')}</p>
+      </header>
 
       <Card>
         <CardTitle>{t('cg.trust.honestyTitle')}</CardTitle>
@@ -49,7 +53,7 @@ export function TrustPage() {
           <Card>
             <CardTitle>{t('cg.trust.sourcesTitle')}</CardTitle>
             <p className="mt-1 text-sm text-muted">{kb.data.transcription}</p>
-            <ul className="mt-3 space-y-3">
+            <ul className="earth-source-grid mt-5">
               {kb.data.sources.map((s) => (
                 <li key={s.id} className="rounded-md border border-border p-3">
                   <p className="flex items-start gap-2 font-medium" lang="bn">

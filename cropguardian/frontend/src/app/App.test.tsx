@@ -12,7 +12,7 @@ describe('App entry (anonymous visitor)', () => {
   it('renders the Bangla app name, the demo notice and the two ways in', async () => {
     render(<App />)
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(
-      bnText('cg.ui2.heroTitle'),
+      bnText('earth.heroTitle'),
     )
     expect(screen.getAllByText('কাকতাড়ুয়া').length).toBeGreaterThanOrEqual(1)
     expect(screen.getByText(bnText('landing.demoNotice'))).toBeInTheDocument()

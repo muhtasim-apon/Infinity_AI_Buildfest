@@ -12,6 +12,7 @@ import { useAuth } from '../auth'
 import { FormError } from '../ui'
 import { AlertCard } from './farmer'
 import { ScanStatsChart } from './ScanStatsChart'
+import { AtmosphericGradient, LivingFieldContours } from '../../components/app/LivingEarth'
 
 /**
  * Reviewer console, outbreak drafts (Gantt P3 step 4). Nothing reaches farmers until a human
@@ -46,11 +47,14 @@ export function ReviewerAlertsPage() {
 
   return (
     <section className="space-y-4">
-      <div className="flex items-start justify-between gap-2">
-        <h1 className="text-2xl font-semibold">{t('cg.review.title')}</h1>
-        {state?.role?.startsWith('DEMO_') ? <SimulatedBadge /> : null}
-      </div>
-      <p className="text-muted">{t('cg.review.intro')}</p>
+      <AtmosphericGradient className="earth-staff-cover">
+        <LivingFieldContours />
+        <div className="relative flex items-start justify-between gap-2">
+          <h1 className="text-2xl font-semibold">{t('cg.review.title')}</h1>
+          {state?.role?.startsWith('DEMO_') ? <SimulatedBadge /> : null}
+        </div>
+        <p className="relative">{t('cg.review.intro')}</p>
+      </AtmosphericGradient>
       <ScanStatsChart />
       {done ? (
         <p
