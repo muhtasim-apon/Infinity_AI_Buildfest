@@ -213,10 +213,20 @@ Legend: **[existing]** already in the repo · **[new]** to be created · **[chan
 
 **Done when**
 
-- [ ] Migrations run cleanly in both directions
-- [ ] `check_rls.py` passes
-- [ ] A farmer cannot read another farmer's turns (test green)
-- [ ] The full suite is still green
+- [x] Migrations run cleanly in both directions
+- [x] `check_rls.py` passes
+- [x] A farmer cannot read another farmer's turns (test green)
+- [x] The full suite is still green
+
+**P2 status (Sat 12 Dec, ~22:00): DONE.** Commit `6204627`.
+
+- [x] `backend/alembic/versions/0005_voice.py`: `voice_conversations`, `voice_turns`, FORCE RLS, `voice_processing` consent purpose (design choices recorded in D-044)
+- [x] `infra/supabase/0005_voice.sql` generated from the migration. Applied to a 0004 database it gives `0005 (head)` and passes the same tests; a second run is refused.
+- [x] `consent_texts.py`: `voice_processing` text in bn + en as its own version `voice-v1`, kept out of the registration list
+- [x] Migrations up → down → up pass, including a downgrade with an existing voice consent row
+- [x] `check_rls.py`: 0 unprotected tables
+- [x] New tests: 27 integration (`tests/integration/test_voice_rls.py`) + 3 unit. Full backend suite: 875 passed, 1 skipped (Windows-only), 0 failed.
+- [x] ruff, ruff format, mypy, `check_forbidden`, `check_layers`, `check_honesty` all pass
 
 ---
 
