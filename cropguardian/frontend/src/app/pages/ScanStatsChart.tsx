@@ -1,11 +1,22 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Bar, BarChart, CartesianGrid, Legend, Tooltip, XAxis, YAxis } from 'recharts'
+import {
+  Bar,
+  BarChart,
+  ResponsiveContainer,
+  CartesianGrid,
+  Legend,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
 import { Card, CardTitle } from '../../components/ui/card'
 import { SkeletonCard } from '../../components/ui/states'
 import { useScanStats } from '../../features/scans/api'
 import { formatNumber } from '../../lib/format'
 import { isLocale } from '../../i18n'
+import { FormError } from '../ui'
+import { useMotionPolicy } from '../../design/useMotion'
 
 /**
  * Reviewer chart: scans per division by outcome (last 30 days). Token colours only, status never by
@@ -16,10 +27,12 @@ export function ScanStatsChart() {
   const { t, i18n } = useTranslation()
   const locale = isLocale(i18n.language) ? i18n.language : 'bn'
   const stats = useScanStats()
+  const { reduced } = useMotionPolicy()
   const [table, setTable] = useState(false)
 
   if (stats.isPending) return <SkeletonCard />
-  if (stats.isError || !stats.data) return null
+  if (stats.isError) return <FormError error={stats.error} />
+  if (!stats.data) return null
   const rows = stats.data.divisions.map((d) => ({
     name: locale === 'bn' ? d.region_bn : d.region_en,
     diagnosed: d.diagnosed,
@@ -46,33 +59,43 @@ export function ScanStatsChart() {
       </div>
       {total === 0 ? <p className="mt-3 text-muted">{t('cg.stats.noData')}</p> : null}
       {total > 0 && !table ? (
-        <div className="mt-3 overflow-x-auto" aria-hidden="true">
-          <BarChart
-            width={440}
-            height={260}
-            data={rows}
-            margin={{ top: 8, right: 8, bottom: 40, left: -16 }}
-          >
-            <CartesianGrid stroke="var(--border)" vertical={false} />
-            <XAxis
-              dataKey="name"
-              tick={{ fontSize: 12, fill: 'var(--text-muted)' }}
-              angle={-35}
-              textAnchor="end"
-              interval={0}
-            />
-            <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: 'var(--text-muted)' }} />
-            <Tooltip />
-            <Legend verticalAlign="top" height={28} />
-            <Bar
-              dataKey="diagnosed"
-              name={t('cg.stats.diagnosed')}
-              stackId="s"
-              fill="var(--primary)"
-            />
-            <Bar dataKey="notSure" name={t('cg.stats.notSure')} stackId="s" fill="var(--sky)" />
-            <Bar dataKey="healthy" name={t('cg.stats.healthy')} stackId="s" fill="var(--accent)" />
-          </BarChart>
+        <div className="mt-5" aria-hidden="true">
+          <ResponsiveContainer width="100%" height={320}>
+            <BarChart data={rows} margin={{ top: 8, right: 8, bottom: 40, left: -16 }}>
+              <CartesianGrid stroke="var(--border)" vertical={false} />
+              <XAxis
+                dataKey="name"
+                tick={{ fontSize: 12, fill: 'var(--text-muted)' }}
+                angle={-35}
+                textAnchor="end"
+                interval={0}
+              />
+              <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: 'var(--text-muted)' }} />
+              <Tooltip />
+              <Legend verticalAlign="top" height={28} />
+              <Bar
+                isAnimationActive={!reduced}
+                dataKey="diagnosed"
+                name={t('cg.stats.diagnosed')}
+                stackId="s"
+                fill="var(--primary)"
+              />
+              <Bar
+                isAnimationActive={!reduced}
+                dataKey="notSure"
+                name={t('cg.stats.notSure')}
+                stackId="s"
+                fill="var(--sky)"
+              />
+              <Bar
+                isAnimationActive={!reduced}
+                dataKey="healthy"
+                name={t('cg.stats.healthy')}
+                stackId="s"
+                fill="var(--accent)"
+              />
+            </BarChart>
+          </ResponsiveContainer>
         </div>
       ) : null}
       {total > 0 ? (

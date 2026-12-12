@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, type ReactN
 import { useLocation, useNavigate } from 'react-router-dom'
 import { ApiError, onUnauthenticated, setCsrfToken } from '../lib/api'
 import { authApi, type AuthState } from '../lib/authApi'
+import { clearScanPhoto } from '../features/scans/preview'
 
 interface AuthContextValue {
   state: AuthState | undefined
@@ -40,6 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await authApi.logout()
     } finally {
+      clearScanPhoto()
       client.clear()
       await client.invalidateQueries({ queryKey: AUTH_QUERY_KEY })
       navigate('/', { replace: true })
@@ -50,6 +52,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(
     () =>
       onUnauthenticated(() => {
+        clearScanPhoto()
         client.setQueryData(AUTH_QUERY_KEY, { authenticated: false } satisfies AuthState)
         const here = `${location.pathname}${location.search}`
         navigate(`/login?return_to=${encodeURIComponent(here)}`, { replace: true })

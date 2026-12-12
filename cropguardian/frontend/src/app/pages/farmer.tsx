@@ -27,7 +27,14 @@ import { Button } from '../../components/ui/button'
 import { Card, CardTitle } from '../../components/ui/card'
 import { ConfidenceBandChip } from '../../components/ui/chips'
 import { Ring } from '../../components/ui/progress'
-import { HeroBackground } from '../../components/app/HeroBackground'
+import {
+  AtmosphericGradient,
+  BotanicalGrowth,
+  CropScanAnimation,
+  LivingFieldContours,
+  MotionToggle,
+} from '../../components/app/LivingEarth'
+import { useUiPrefs, TEXT_SCALES } from '../../lib/uiPrefs'
 import { AnimatedOutlet } from '../../components/app/PageTransition'
 import { NativeSelect } from '../../components/ui/controls'
 import { EmptyState, ErrorState, SkeletonCard } from '../../components/ui/states'
@@ -50,6 +57,7 @@ import { flushOutbox, outbox } from '../../lib/outbox'
 import { useOnline } from '../../lib/useOnline'
 import { isLocale } from '../../i18n'
 import { useAuth } from '../auth'
+import { rememberScanPhoto, scanPhoto } from '../../features/scans/preview'
 import { FormError, LanguageToggle } from '../ui'
 
 const REGION_KEY = 'cg.region'
@@ -119,6 +127,17 @@ export function FarmerLayout() {
 }
 
 // ------------------------------------------------------------------------------------- home
+/** Okabe-Ito disease palette; always paired with the disease name (never colour alone). */
+const DISEASE_TONES = [
+  'bg-disease-1',
+  'bg-disease-2',
+  'bg-disease-3',
+  'bg-disease-4',
+  'bg-disease-5',
+  'bg-disease-6',
+  'bg-disease-7',
+]
+
 export function FarmerHomePage() {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -128,104 +147,97 @@ export function FarmerHomePage() {
   const kb = useKbSources()
   const demo = state?.role?.startsWith('DEMO_') ?? false
   const all = scans.data ?? []
-  const diagnosed = all.filter((s) => s.status === 'diagnosed').length
+  // "Confident" = the model gave an answer instead of abstaining; it is not a correctness claim.
   const confident = all.filter((s) => s.status !== 'not_sure').length
-  const now = new Date()
-  const n = (x: number) => formatNumber(x, locale)
   const diseases = Object.entries(kb.data?.diseases ?? {})
-  const tones = [
-    'bg-disease-1',
-    'bg-disease-2',
-    'bg-disease-3',
-    'bg-disease-4',
-    'bg-disease-5',
-    'bg-disease-6',
-    'bg-disease-7',
-  ]
+  const n = (x: number) => formatNumber(x, locale)
   return (
-    <section className="space-y-5">
-      <div className="relative -mx-4 -mt-2 h-72 overflow-hidden rounded-b-xl">
-        <HeroBackground scarecrow={false} />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-primary from-30% to-transparent to-70%"
-          aria-hidden="true"
-        />
-        <div className="absolute inset-x-0 bottom-0 p-5 text-primary-on">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-sm opacity-90">{formatDate(now, locale)}</p>
-            {demo ? <SimulatedBadge /> : null}
-          </div>
-          <h1 className="mt-1 text-2xl font-bold">
-            {t(`farmerHome.greeting.${dayPart(now)}`, { name: state?.display_name ?? '' })}
-          </h1>
-          <div className="mt-4 grid grid-cols-3 gap-2">
-            {[
-              [n(all.length), t('cg.ui2.statScans')],
-              [n(diagnosed), t('cg.ui2.statDiagnosed')],
-              [n(alerts.data?.length ?? 0), t('cg.ui2.statAlerts')],
-            ].map(([value, label]) => (
-              <div
-                key={label}
-                className="rounded-lg border border-primary-on px-3 py-2 text-center"
-              >
-                <p className="text-xl font-bold tabular-nums">{value}</p>
-                <p className="text-xs opacity-90">{label}</p>
-              </div>
-            ))}
-          </div>
+    <section>
+      <header className="earth-page-heading">
+        <div className="flex flex-wrap items-center gap-3">
+          <p>{formatDate(new Date(), locale)}</p>
+          {demo ? <SimulatedBadge /> : null}
         </div>
-      </div>
-
-      <Card className="flex items-center gap-4">
-        <Ring
-          value={all.length ? confident / all.length : 0}
-          label={t('cg.ui2.ringTitle')}
-          size={84}
-        >
-          <span className="text-lg font-bold tabular-nums">
-            {all.length ? `${n(confident)}/${n(all.length)}` : n(0)}
-          </span>
-        </Ring>
-        <div>
-          <p className="text-lg font-semibold">{t('cg.ui2.ringTitle')}</p>
-          <p className="text-sm text-muted">
-            {all.length ? t('cg.ui2.ringBody') : t('cg.ui2.ringEmpty')}
-          </p>
-        </div>
-      </Card>
-
-      <Button asChild size="xl-farmer" className="rounded-full">
-        <Link to="/app/scan">
-          <Camera className="h-6 w-6" aria-hidden="true" />
-          {t('farmerHome.hero.cta')}
+        <h1>
+          {t(`farmerHome.greeting.${dayPart(new Date())}`, { name: state?.display_name ?? '' })}
+        </h1>
+        <p>{t('earth.farmerIntro')}</p>
+      </header>
+      <AtmosphericGradient className="earth-scan-panel">
+        <LivingFieldContours />
+        <BotanicalGrowth />
+        <h2>{t('earth.scanTitle')}</h2>
+        <p>{t('earth.scanBody')}</p>
+        <Link to="/app/scan" className="earth-gold-button">
+          <Camera aria-hidden="true" />
+          {t('earth.scanCta')}
         </Link>
-      </Button>
-      <p className="-mt-3 text-center text-sm text-muted">{t('cg.scan.riceOnly')}</p>
-
+      </AtmosphericGradient>
+      <nav className="earth-quick-links" aria-label={t('navShell.main')}>
+        <Link to="/app/history">
+          <Clock aria-hidden="true" />
+          {t('nav.history')}
+        </Link>
+        <Link to="/app/alerts">
+          <Megaphone aria-hidden="true" />
+          {t('nav.alerts')}
+        </Link>
+        <Link to="/trust">
+          <BookOpen aria-hidden="true" />
+          {t('earth.guidance')}
+        </Link>
+      </nav>
+      {scans.data ? (
+        <div className="earth-metrics">
+          {[
+            [all.length, 'cg.ui2.statScans'],
+            [all.filter((s) => s.status === 'diagnosed').length, 'cg.ui2.statDiagnosed'],
+            [all.filter((s) => s.status === 'not_sure').length, 'cg.stats.notSure'],
+          ].map(([n, key]) => (
+            <div className="earth-metric" key={key}>
+              <strong>{formatNumber(Number(n), locale)}</strong>
+              <span>{t(String(key))}</span>
+            </div>
+          ))}
+        </div>
+      ) : null}
+      {scans.data ? (
+        <Card className="earth-confidence flex items-center gap-4">
+          <Ring
+            value={all.length ? confident / all.length : 0}
+            label={t('cg.ui2.ringTitle')}
+            size={84}
+          >
+            <span className="text-lg font-bold tabular-nums">
+              {all.length ? `${n(confident)}/${n(all.length)}` : n(0)}
+            </span>
+          </Ring>
+          <div>
+            <p className="text-lg font-semibold">{t('cg.ui2.ringTitle')}</p>
+            <p className="text-sm text-muted">
+              {all.length ? t('cg.ui2.ringBody') : t('cg.ui2.ringEmpty')}
+            </p>
+          </div>
+        </Card>
+      ) : null}
       {diseases.length ? (
-        <div>
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold">{t('cg.ui2.diseasesTitle')}</h2>
+        <div className="earth-diseases">
+          <div className="flex items-center justify-between gap-3">
+            <h2>{t('cg.ui2.diseasesTitle')}</h2>
             <Link
               to="/trust"
-              className="min-h-[44px] content-center text-sm text-primary underline"
+              className="min-h-[48px] content-center text-sm text-primary underline"
             >
               {t('cg.ui2.viewAll')}
             </Link>
           </div>
-          <ul className="-mx-4 mt-2 flex snap-x gap-3 overflow-x-auto px-4 pb-2">
+          <ul>
             {diseases.map(([code, names], idx) => (
-              <li
-                key={code}
-                className="w-36 shrink-0 snap-start overflow-hidden rounded-lg border border-border cg-glass shadow-xs"
-              >
-                <div
-                  className={`flex h-20 items-center justify-center ${tones[idx % tones.length]}`}
-                >
-                  <Leaf className="h-9 w-9 text-primary-on" aria-hidden="true" />
-                </div>
-                <div className="p-3">
-                  <p className="font-semibold" lang="bn">
+              <li key={code}>
+                <span className={DISEASE_TONES[idx % DISEASE_TONES.length]} aria-hidden="true" />
+                <div>
+                  <Leaf aria-hidden="true" />
+                  <p className="font-semibold" lang={locale}>
                     {locale === 'bn' ? names.bn : names.en}
                   </p>
                   <p className="text-xs text-muted">{t('cg.ui2.diseaseHint')}</p>
@@ -235,36 +247,41 @@ export function FarmerHomePage() {
           </ul>
         </div>
       ) : null}
-
-      <div>
-        <h2 className="text-lg font-semibold">{t('farmerHome.alerts.title')}</h2>
-        {alerts.isPending ? <SkeletonCard className="mt-2" /> : null}
-        {alerts.data && alerts.data.length === 0 ? (
-          <p className="mt-2 text-muted">{t('farmerHome.alerts.empty')}</p>
-        ) : null}
-        <div className="mt-2 space-y-3">
-          {alerts.data?.slice(0, 2).map((a) => (
-            <AlertCard key={a.id} alert={a} />
-          ))}
+      <div className="earth-columns">
+        <div>
+          <h2>{t('farmerHome.recent.title')}</h2>
+          {scans.isPending ? <SkeletonCard /> : null}
+          <FormError error={scans.error} />
+          {scans.data?.length === 0 ? (
+            <EmptyState
+              icon={ImageIcon}
+              title={t('farmerHome.recent.empty')}
+              description={t('farmerHome.recent.hint')}
+            />
+          ) : null}
+          <ul className="space-y-3">
+            {scans.data?.slice(0, 5).map((scan) => (
+              <ScanRow key={scan.id} scan={scan} />
+            ))}
+          </ul>
         </div>
-      </div>
-
-      <div>
-        <h2 className="text-lg font-semibold">{t('farmerHome.recent.title')}</h2>
-        {scans.isPending ? <SkeletonCard className="mt-2" /> : null}
-        {scans.isError ? <FormError error={scans.error} /> : null}
-        {scans.data && scans.data.length === 0 ? (
-          <EmptyState
-            icon={ImageIcon}
-            title={t('farmerHome.recent.empty')}
-            description={t('farmerHome.recent.hint')}
-          />
-        ) : null}
-        <ul className="mt-2 space-y-2">
-          {scans.data?.slice(0, 3).map((s) => (
-            <ScanRow key={s.id} scan={s} />
-          ))}
-        </ul>
+        <div>
+          <h2>{t('farmerHome.alerts.title')}</h2>
+          {alerts.isPending ? <SkeletonCard /> : null}
+          <FormError error={alerts.error} />
+          {alerts.data?.length === 0 ? (
+            <Card>
+              <ShieldCheck className="mb-3 h-7 w-7 text-primary" aria-hidden="true" />
+              <p>{t('farmerHome.alerts.empty')}</p>
+              <p className="mt-2 text-sm text-muted">{t('cg.alerts.emptyHint')}</p>
+            </Card>
+          ) : null}
+          <div className="space-y-3">
+            {alerts.data?.slice(0, 2).map((a) => (
+              <AlertCard key={a.id} alert={a} />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -338,21 +355,22 @@ export function ScanPage() {
     if (!online) {
       const ok = await outbox.add({ key, region, blob: photo, createdAt: Date.now() })
       setNote(ok ? t('cg.scan.queued') : t('cg.scan.queueFull'))
-      setPhoto(null)
+      if (ok) setPhoto(null)
       return
     }
     setBusy(true)
     setError(null)
     try {
       const scan = await uploadScan(photo, region, key)
+      rememberScanPhoto(scan.id, photo)
       client.setQueryData(scanKeys.one(scan.id), scan)
       await client.invalidateQueries({ queryKey: scanKeys.all })
       navigate(`/app/scan/${scan.id}`)
     } catch (err) {
       if (isNetworkError(err)) {
-        await outbox.add({ key, region, blob: photo, createdAt: Date.now() })
-        setNote(t('cg.scan.queued'))
-        setPhoto(null)
+        const queued = await outbox.add({ key, region, blob: photo, createdAt: Date.now() })
+        setNote(t(queued ? 'cg.scan.queued' : 'cg.scan.queueFull'))
+        if (queued) setPhoto(null)
       } else {
         setError(err)
       }
@@ -367,101 +385,109 @@ export function ScanPage() {
   }))
 
   return (
-    <section className="space-y-4">
-      <h1 className="text-2xl font-semibold">{t('scan.title')}</h1>
-      <p className="text-muted">{t('cg.scan.intro')}</p>
-
-      <div>
-        <label htmlFor={selectId} className="block font-medium">
-          {t('cg.region.label')}
-        </label>
-        <div className="mt-1">
+    <section>
+      <header className="earth-page-heading">
+        <h1>{t('scan.title')}</h1>
+        <p>{t('cg.scan.intro')}</p>
+      </header>
+      <div className="earth-scanner">
+        <div className="earth-capture">
+          {preview && photo ? (
+            <img src={preview} alt={t('cg.scan.preview')} />
+          ) : (
+            <CropScanAnimation active={busy} />
+          )}
+          {busy && preview ? (
+            <div className="earth-pending">
+              <CropScanAnimation active />
+            </div>
+          ) : null}
+          <p role={busy ? 'status' : undefined} aria-live="polite">
+            {t(busy ? 'cg.scan.working' : 'scan.hint.oneLeaf')}
+          </p>
+        </div>
+        <div className="earth-capture-controls">
+          <label htmlFor={selectId} className="block font-medium">
+            {t('cg.region.label')}
+          </label>
           <NativeSelect
             id={selectId}
             value={region}
             options={options}
+            disabled={busy}
             onChange={(e) => setRegion(e.target.value)}
             aria-describedby={`${selectId}-hint`}
           />
-        </div>
-        <p id={`${selectId}-hint`} className="mt-1 text-sm text-muted">
-          {t('cg.region.hint')}
-        </p>
-      </div>
-
-      <input
-        ref={cameraRef}
-        type="file"
-        accept="image/*"
-        capture="environment"
-        className="sr-only"
-        tabIndex={-1}
-        aria-hidden="true"
-        onChange={(e) => void choose(e.target.files?.[0])}
-      />
-      <input
-        ref={galleryRef}
-        type="file"
-        accept="image/jpeg,image/png,image/webp"
-        className="sr-only"
-        tabIndex={-1}
-        aria-hidden="true"
-        onChange={(e) => void choose(e.target.files?.[0])}
-      />
-
-      {preview && photo ? (
-        <Card>
-          <p className="font-medium">{t('cg.scan.preview')}</p>
-          <img
-            src={preview}
-            alt={t('cg.scan.preview')}
-            className="mt-2 max-h-72 w-full rounded-md object-contain"
+          <p id={`${selectId}-hint`} className="text-sm text-muted">
+            {t('cg.region.hint')}
+          </p>
+          <input
+            ref={cameraRef}
+            type="file"
+            accept="image/*"
+            capture="environment"
+            className="sr-only"
+            tabIndex={-1}
+            aria-hidden="true"
+            onChange={(e) => void choose(e.target.files?.[0])}
           />
-          <Button size="xl-farmer" className="mt-4" loading={busy} onClick={() => void send()}>
-            <ShieldCheck className="h-6 w-6" aria-hidden="true" />
-            {t('cg.scan.send')}
-          </Button>
-          <Button
-            variant="outline"
-            className="mt-2 w-full"
-            disabled={busy}
-            onClick={() => setPhoto(null)}
-          >
-            {t('cg.scan.change')}
-          </Button>
-          {busy ? (
-            <p role="status" aria-live="polite" className="mt-3 text-center text-muted">
-              {t('cg.scan.working')}
-            </p>
-          ) : null}
-        </Card>
-      ) : (
-        <div className="space-y-3">
-          <Button size="xl-farmer" onClick={() => cameraRef.current?.click()}>
-            <Camera className="h-6 w-6" aria-hidden="true" />
-            {t('cg.scan.camera')}
-          </Button>
-          <Button size="xl-farmer" variant="outline" onClick={() => galleryRef.current?.click()}>
-            <ImageIcon className="h-6 w-6" aria-hidden="true" />
-            {t('cg.scan.gallery')}
-          </Button>
-          <ul className="space-y-1 text-muted">
+          <input
+            ref={galleryRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            className="sr-only"
+            tabIndex={-1}
+            aria-hidden="true"
+            onChange={(e) => void choose(e.target.files?.[0])}
+          />
+          {photo ? (
+            <>
+              <Button size="xl-farmer" loading={busy} onClick={() => void send()}>
+                <ShieldCheck aria-hidden="true" />
+                {t('cg.scan.send')}
+              </Button>
+              <Button
+                variant="outline"
+                className="w-full"
+                disabled={busy}
+                onClick={() => setPhoto(null)}
+              >
+                {t('cg.scan.change')}
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button size="xl-farmer" onClick={() => cameraRef.current?.click()}>
+                <Camera aria-hidden="true" />
+                {t('cg.scan.camera')}
+              </Button>
+              <Button
+                size="xl-farmer"
+                variant="outline"
+                onClick={() => galleryRef.current?.click()}
+              >
+                <ImageIcon aria-hidden="true" />
+                {t('cg.scan.gallery')}
+              </Button>
+            </>
+          )}
+          <ul className="space-y-2 border-t border-border pt-4 text-sm text-muted">
             <li>{t('scan.hint.oneLeaf')}</li>
             <li>{t('notSure.tipLight')}</li>
+            <li>{t('cg.scan.riceOnly')}</li>
           </ul>
+          {note ? (
+            <p
+              role="status"
+              className="rounded-md border border-warning bg-warning-bg p-3 text-warning"
+            >
+              {note}
+            </p>
+          ) : null}
+          <FormError error={error} />
+          <p className="text-sm text-muted">{t('cg.scan.privacy')}</p>
         </div>
-      )}
-
-      {note ? (
-        <p
-          role="status"
-          className="rounded-md border border-warning bg-warning-bg p-3 text-warning"
-        >
-          {note}
-        </p>
-      ) : null}
-      <FormError error={error} />
-      <p className="text-sm text-muted">{t('cg.scan.privacy')}</p>
+      </div>
     </section>
   )
 }
@@ -530,6 +556,14 @@ export function ResultPage() {
   const { t } = useTranslation()
   const locale = useLocale()
   const scan = useScan(id)
+  const photo = scanPhoto(id)
+  const preview = useMemo(() => (photo ? URL.createObjectURL(photo) : null), [photo])
+  useEffect(
+    () => () => {
+      if (preview) URL.revokeObjectURL(preview)
+    },
+    [preview],
+  )
 
   if (scan.isPending) return <SkeletonCard />
   if (scan.isError) {
@@ -544,13 +578,24 @@ export function ResultPage() {
   }
   const s = scan.data
   return (
-    <section className="space-y-4">
+    <section className="earth-result space-y-5">
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold">{t('result.title')}</h1>
         {s.synthetic ? <SimulatedBadge /> : null}
       </div>
       <p className="text-sm text-muted">{formatExact(s.created_at, locale)}</p>
 
+      {preview ? (
+        <img
+          src={preview}
+          alt={t('cg.scan.preview')}
+          className="max-h-96 w-full rounded-xl bg-surface-2 object-contain"
+        />
+      ) : (
+        <p className="rounded-lg border border-border bg-surface p-4 text-sm text-muted">
+          {t('earth.noPhoto')}
+        </p>
+      )}
       {s.status === 'diagnosed' ? <Diagnosed scan={s} /> : null}
       {s.status === 'healthy' ? (
         <Card className="border-success">
@@ -608,7 +653,7 @@ function Diagnosed({ scan }: { scan: Scan }) {
       </Card>
 
       {advice ? (
-        <Card>
+        <Card data-result-status={scan.status}>
           <div className="flex items-center justify-between gap-2">
             <CardTitle>{t('cg.result.stepsTitle')}</CardTitle>
             <ListenButton text={readText} />
@@ -791,10 +836,11 @@ export function AlertsPage() {
 export function MorePage() {
   const { t } = useTranslation()
   const { signOut } = useAuth()
+  const [prefs, setPrefs] = useUiPrefs()
   const linkClass =
     'flex min-h-[56px] items-center gap-3 rounded-lg border border-border cg-glass p-3 hover:border-primary'
   return (
-    <section className="space-y-3">
+    <section className="earth-settings space-y-4">
       <h1 className="text-2xl font-semibold">{t('cg.more.title')}</h1>
       <div className="flex items-center justify-between gap-2 rounded-lg border border-border cg-glass p-3">
         <span>{t('cg.more.language')}</span>
@@ -810,6 +856,30 @@ export function MorePage() {
         <span className="flex-1">{t('cg.more.sessions')}</span>
         <ChevronRight className="h-5 w-5 text-muted" aria-hidden="true" />
       </Link>
+      <div className="earth-settings-group">
+        <h2 className="text-lg font-semibold">{t('earth.accessibility')}</h2>
+        <div className="earth-settings-row">
+          <span>{t('earth.motion')}</span>
+          <MotionToggle />
+        </div>
+        <div className="earth-settings-row">
+          <label htmlFor="text-size">{t('earth.textSize')}</label>
+          <select
+            id="text-size"
+            className="rounded-md border border-border bg-surface px-3"
+            value={prefs.textScale}
+            onChange={(e) =>
+              setPrefs({ textScale: TEXT_SCALES.find((x) => x === Number(e.target.value)) ?? 100 })
+            }
+          >
+            {TEXT_SCALES.map((size) => (
+              <option key={size} value={size}>
+                {t(`earth.text${size}`)}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
       <Button variant="outline" className="w-full" onClick={() => void signOut()}>
         <LogOut className="h-5 w-5" aria-hidden="true" />
         {t('cg.more.logout')}

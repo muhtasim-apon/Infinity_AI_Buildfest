@@ -1,0 +1,1262 @@
+{
+  "fixture_warning": "Synthetic browser fixtures, not live backend validation",
+  "routes": [
+    {
+      "route": "/",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/login",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/staff",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/register",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/verify",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/forgot-password",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/reset-password",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/accept-invite",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/demo",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/login/totp",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/setup-2fa",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/account/sessions",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/visual-scan",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/uncertain",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/healthy",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/history",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/alerts",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/more",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/review",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/admin",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/trust",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/403",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/missing",
+      "width": 320,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/login",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/staff",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/register",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/verify",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/forgot-password",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/reset-password",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/accept-invite",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/demo",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/login/totp",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/setup-2fa",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/account/sessions",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/visual-scan",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/uncertain",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/healthy",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/history",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/alerts",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/more",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/review",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/admin",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/trust",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/403",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/missing",
+      "width": 375,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/login",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/staff",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/register",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/verify",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/forgot-password",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/reset-password",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/accept-invite",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/demo",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/login/totp",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/setup-2fa",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/account/sessions",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/app",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/app/scan",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/app/scan/visual-scan",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/app/scan/uncertain",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/app/scan/healthy",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/app/history",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/app/alerts",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/app/more",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/review",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/admin",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/trust",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/403",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/missing",
+      "width": 390,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1,
+      "axe": []
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/login",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/staff",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/register",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/verify",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/forgot-password",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/reset-password",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/accept-invite",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/demo",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/login/totp",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/setup-2fa",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/account/sessions",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/visual-scan",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/uncertain",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/healthy",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/history",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/alerts",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/more",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/review",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/admin",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/trust",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/403",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/missing",
+      "width": 768,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/login",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/staff",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/register",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/verify",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/forgot-password",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/reset-password",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/accept-invite",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/demo",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/login/totp",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/setup-2fa",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/account/sessions",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/visual-scan",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/uncertain",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/healthy",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/history",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/alerts",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/more",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/review",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/admin",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/trust",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/403",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/missing",
+      "width": 1024,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/login",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/staff",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/register",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/verify",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/forgot-password",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/reset-password",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/accept-invite",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/demo",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/login/totp",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/setup-2fa",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/account/sessions",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/visual-scan",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/uncertain",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/healthy",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/history",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/alerts",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/more",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/review",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/admin",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/trust",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/403",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/missing",
+      "width": 1440,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/login",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/staff",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/register",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/verify",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/forgot-password",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/reset-password",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/accept-invite",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/demo",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/login/totp",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/setup-2fa",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/account/sessions",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/visual-scan",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/uncertain",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/scan/healthy",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/history",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/alerts",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/app/more",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/review",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/admin",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/trust",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/403",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    },
+    {
+      "route": "/missing",
+      "width": 1920,
+      "overflow": false,
+      "broken_images": [],
+      "h1": 1
+    }
+  ],
+  "errors": [],
+  "interactions": [
+    "upload -> result with in-memory photo: PASS (API fixture)",
+    "text size preference: PASS",
+    "language toggle: PASS",
+    "dark theme: PASS"
+  ]
+}
