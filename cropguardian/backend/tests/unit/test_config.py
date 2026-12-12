@@ -52,6 +52,24 @@ def test_insecure_production_refused(over):
         make(**over)
 
 
+@pytest.mark.parametrize("token", ["", "   "])
+def test_real_sms_without_a_token_is_refused_in_production(token):
+    with pytest.raises((ConfigError, ValidationError)) as exc:
+        make(sms_provider="bdbulksms", sms_api_token=token)
+    assert "SMS_API_TOKEN" in str(exc.value)
+
+
+def test_real_sms_with_a_token_is_accepted_in_production():
+    s = make(sms_provider="bdbulksms", sms_api_token="tok-123456789")
+    assert s.sms_provider == "bdbulksms"
+    assert "api.bdbulksms.net" in s.outbound_allowlist
+
+
+def test_unknown_sms_provider_is_refused():
+    with pytest.raises(ValidationError):
+        make(sms_provider="twilio")
+
+
 def test_error_message_never_contains_secret_value():
     with pytest.raises((ConfigError, ValidationError)) as exc:
         make(secret_key="change-me")

@@ -119,7 +119,8 @@ Set these on the Render service **before** deploying Phase 1 code (the API refus
 | Name | Value |
 |---|---|
 | `REDIS_URL` | internal URL of the Render Key Value `cropguardian-redis` (Singapore, free, `noeviction`, persistence off) |
-| `SMS_PROVIDER` / `EMAIL_PROVIDER` | `disabled` (production refuses `console`) |
+| `SMS_PROVIDER` / `EMAIL_PROVIDER` | `bdbulksms` / `disabled` (production refuses `console`). `disabled` sends no SMS at all, so farmers can never verify their number |
+| `SMS_API_TOKEN` | BD Bulk SMS API token (generate at https://gwb.li/token after signing up at bdbulksms.com; 10 free SMS, then from 100 Tk for 250). Required when `SMS_PROVIDER=bdbulksms`; secret, never logged (D-042) |
 | `TRUSTED_PROXY_HOPS` | `1` (otherwise every visitor shares Render's proxy IP and the per-IP limits hit everyone) |
 | `DEMO_ENABLED` / `DEMO_SEED_ON_START` | `true` / `true` |
 | `PUBLIC_ORIGIN` | origin used in emailed links |

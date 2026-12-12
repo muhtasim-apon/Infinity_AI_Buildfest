@@ -35,6 +35,7 @@ class Container:
     scans: ScanService | None = None
 
     async def close(self) -> None:
+        await self.notifier.aclose()
         if self.llm is not None:
             await self.llm.aclose()
         if self.redis is not None:

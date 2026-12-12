@@ -75,12 +75,16 @@ class Settings(BaseSettings):
 
     # --- outbound allow-list (spec 16.7 / 17.3) -----------------------------------------------
     outbound_allowlist: list[str] = Field(
-        default_factory=lambda: ["api.meta.ai", "api.open-meteo.com"]
+        default_factory=lambda: ["api.meta.ai", "api.open-meteo.com", "api.bdbulksms.net"]
     )
 
     # --- identity (Phase 1) -------------------------------------------------------------------
     public_origin: str = ""  # origin used in emailed links; defaults to app_base_url
-    sms_provider: Literal["console", "disabled"] = "console"
+    # bdbulksms = real SMS through BD Bulk SMS (Green Web), DECISIONS D-042. The token is typed
+    # into the Render dashboard only; it is never logged or echoed.
+    sms_provider: Literal["console", "disabled", "bdbulksms"] = "console"
+    sms_api_token: str = ""
+    sms_api_url: str = "https://api.bdbulksms.net/api.php"
     email_provider: Literal["console", "disabled"] = "console"
     demo_enabled: bool = False
     demo_seed_on_start: bool = False
@@ -137,6 +141,8 @@ class Settings(BaseSettings):
             problems.append("CAPTCHA_BYPASS is forbidden outside the test environment")
         if self.sms_provider == "console":
             problems.append("SMS_PROVIDER=console prints codes to logs: use disabled")
+        if self.sms_provider == "bdbulksms" and not self.sms_api_token.strip():
+            problems.append("SMS_API_TOKEN is required when SMS_PROVIDER=bdbulksms")
         if self.email_provider == "console":
             problems.append("EMAIL_PROVIDER=console prints links to logs: use disabled")
         if problems:
