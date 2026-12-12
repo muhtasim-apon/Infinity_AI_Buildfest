@@ -182,6 +182,18 @@ Legend: **[existing]** already in the repo · **[new]** to be created · **[chan
 - [ ] **NO-GO:** stop, present the D1 fallback to you, and continue only with your choice
 - [ ] TTS result recorded. If no Bangla voice exists on a phone, D3 becomes urgent.
 
+**P1 status (Sat 12 Dec, ~21:00): PARTIAL, waiting on real phones and voices.** Full report: `docs/plans/phase-13-voice-spike.md`.
+
+- [x] Desk research:
+  - Meta accepts audio (`input_audio`, WAV/MP3) but warns audio on `muse-spark-1.3` is degraded; use `muse-spark-1.2`.
+  - Independent Bangla benchmark (Sept 2026): Sarvam `saarika:v2.5` best (6.9% character error rate, about 1 s), then Soniox and Deepgram. Dialect and field noise were not tested there.
+- [x] Phone test page `docs/plans/spike/voice-spike.html` (formats, Bangla voices, browser speech recognition, clip recording, rating, 16 kHz WAV export) built and checked in headless Chromium. Recording 60 s ≈ 0.7 MB webm; WAV 30 s ≈ 0.96 MB.
+- [x] Meta test script `docs/plans/spike/stt_spike.py` built (standard library only; key from `META_API_KEY`, never printed).
+- [x] `.gitignore` blocks voice clips and results under `docs/plans/spike/`.
+- [ ] **Needs Raisa:** run the page on an Android phone and record 30 clips (3 speakers).
+- [ ] **Needs Raisa/Apon:** the Meta key locally, to run `stt_spike.py` on the same clips.
+- [ ] Go/no-go recorded in the spike report §5.
+
 ---
 
 ### P2: Database migration + consent (Sat 12 Dec 22:30–23:59, 1.5 h)
