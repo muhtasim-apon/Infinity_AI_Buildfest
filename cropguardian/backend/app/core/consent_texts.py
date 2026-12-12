@@ -12,11 +12,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal
 
-Purpose = Literal["service", "training_use", "push_alerts"]
+Purpose = Literal["service", "training_use", "push_alerts", "voice_processing"]
 Locale = Literal["bn", "en"]
 
-CURRENT_VERSION = "consent-v1"
-PURPOSES: tuple[Purpose, ...] = ("service", "training_use", "push_alerts")
+CURRENT_VERSION = "consent-v2"
+# Asked on the sign-up form. Voice is asked later, in the voice screen, before the first recording.
+SIGNUP_PURPOSES: tuple[Purpose, ...] = ("service", "training_use", "push_alerts")
+PURPOSES: tuple[Purpose, ...] = (*SIGNUP_PURPOSES, "voice_processing")
 
 
 @dataclass(frozen=True)
@@ -80,7 +82,34 @@ _V1: dict[Purpose, ConsentText] = {
     ),
 }
 
-_BY_VERSION: dict[str, dict[Purpose, ConsentText]] = {CURRENT_VERSION: _V1}
+# v2 = v1 unchanged + voice (DECISIONS D-044). Wording team-authored; Bangla reviewed by Raisa (S2).
+_V2: dict[Purpose, ConsentText] = {
+    **_V1,
+    "voice_processing": ConsentText(
+        purpose="voice_processing",
+        required=False,
+        default_granted=False,
+        title={
+            "bn": "কথা লেখায় বদলাতে বাইরের সেবা",
+            "en": "An outside service turns your voice into text",
+        },
+        body={
+            "bn": (
+                "আপনার কথা লেখায় বদলাতে একটি বাইরের সেবায় যাবে। অডিও আমরা রাখি না। "
+                "লেখাটা ৩০ দিন পরে মুছে যায়। "
+                "এটি ঐচ্ছিক। আপনি যেকোনো সময় সম্মতি প্রত্যাহার করতে পারবেন; তখনও লিখে প্রশ্ন করা যাবে।"
+            ),
+            "en": (
+                "Your voice is sent to an outside service to be turned into text. We do not keep "
+                "the audio. The text is deleted after 30 days. "
+                "This is optional. You can withdraw consent at any time and still type your "
+                "questions."
+            ),
+        },
+    ),
+}
+
+_BY_VERSION: dict[str, dict[Purpose, ConsentText]] = {"consent-v1": _V1, CURRENT_VERSION: _V2}
 
 
 class UnknownConsentError(ValueError):
@@ -94,5 +123,5 @@ def get_text(purpose: str, version: str = CURRENT_VERSION) -> ConsentText:
         raise UnknownConsentError(f"unknown consent {purpose!r} / {version!r}") from exc
 
 
-def current_texts() -> list[ConsentText]:
-    return [_BY_VERSION[CURRENT_VERSION][p] for p in PURPOSES]
+def current_texts(purposes: tuple[Purpose, ...] = PURPOSES) -> list[ConsentText]:
+    return [_BY_VERSION[CURRENT_VERSION][p] for p in purposes]
