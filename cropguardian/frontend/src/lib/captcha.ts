@@ -41,14 +41,39 @@ export async function solveChallenge(ch: CaptchaChallenge, signal?: AbortSignal)
   throw new Error('captcha-unsolvable')
 }
 
+/** The server rejects a solution submitted less than 2 s after it issued the challenge. */
+export const MIN_ELAPSED_MS = 2000
+
+/**
+ * How long to wait before submitting. Measured from when the challenge arrived, on the monotonic
+ * clock: comparing the server's `issued_at` with `Date.now()` stalled devices whose clock runs behind
+ * (a 6 h skew meant a 6 h wait). The challenge was issued before it arrived, so this is never too early.
+ */
+export function remainingWaitMs(
+  receivedAt: number,
+  now: number,
+  minimum: number = MIN_ELAPSED_MS,
+): number {
+  return Math.min(minimum, Math.max(0, minimum - (now - receivedAt)))
+}
+
+let minElapsedMs = MIN_ELAPSED_MS
+
+/** Tests only: jsdom tests get mock challenges, so the real 2 s pause would just slow every form. */
+export function setCaptchaMinElapsedForTests(ms: number): void {
+  minElapsedMs = ms
+}
+
 export async function fetchAndSolve(signal?: AbortSignal): Promise<string> {
   const challenge = await api.get<CaptchaChallenge>('/api/v1/captcha/challenge', {
     signal,
     quiet401: true,
   })
-  // The server requires >= 2 s between issue and submit; solving usually takes less, so wait out the rest.
+  const receivedAt = performance.now()
+  // Solving usually takes less than the minimum, so wait out the rest.
   const solved = await solveChallenge(challenge, signal)
-  const wait = challenge.issued_at + 2 - Date.now() / 1000
-  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, Math.ceil(wait * 1000)))
+  const wait = remainingWaitMs(receivedAt, performance.now(), minElapsedMs)
+  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, Math.ceil(wait)))
+  if (signal?.aborted) throw new DOMException('aborted', 'AbortError')
   return solved
 }

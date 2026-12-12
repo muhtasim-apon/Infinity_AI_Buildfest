@@ -3,9 +3,11 @@ import { cleanup } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll, expect } from 'vitest'
 import * as axeMatchers from 'vitest-axe/matchers'
 import { resetApiStateForTests } from '../src/lib/api'
+import { setCaptchaMinElapsedForTests } from '../src/lib/captcha'
 import { server } from './msw'
 
 expect.extend(axeMatchers)
+setCaptchaMinElapsedForTests(0)
 
 // jsdom has neither matchMedia nor the <dialog> methods; the app feature-detects them (old browsers),
 // tests install minimal behaviour-compatible versions so components run the same code path as real browsers.
