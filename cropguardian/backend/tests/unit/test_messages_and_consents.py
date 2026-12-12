@@ -5,6 +5,8 @@ import pytest
 from app.core.consent_texts import (
     CURRENT_VERSION,
     PURPOSES,
+    VOICE_PURPOSE,
+    VOICE_VERSION,
     UnknownConsentError,
     current_texts,
     get_text,
@@ -47,6 +49,36 @@ def test_optional_consents_say_they_can_be_withdrawn():
         if not t.required:
             assert "প্রত্যাহার" in t.body["bn"]
             assert "withdraw" in t.body["en"]
+
+
+# --- voice consent (plan.md P2, DECISIONS D-043) ---------------------------------------------------
+def test_voice_consent_has_its_own_version_and_is_not_asked_at_registration():
+    t = get_text(VOICE_PURPOSE, VOICE_VERSION)
+    assert t.purpose == "voice_processing"
+    assert t.required is False and t.default_granted is False
+    # the registration form binds exactly the three PURPOSES; a fourth would be mis-bound
+    assert VOICE_PURPOSE not in PURPOSES
+    assert VOICE_PURPOSE not in {c.purpose for c in current_texts()}
+    assert VOICE_VERSION != CURRENT_VERSION
+
+
+def test_voice_consent_is_not_part_of_the_published_v1_texts():
+    with pytest.raises(UnknownConsentError):
+        get_text(VOICE_PURPOSE, CURRENT_VERSION)
+    with pytest.raises(UnknownConsentError):
+        get_text("service", VOICE_VERSION)
+
+
+def test_voice_consent_states_what_happens_to_the_audio():
+    t = get_text(VOICE_PURPOSE, VOICE_VERSION)
+    assert BENGALI.search(t.title["bn"]) and t.body["bn"].strip().endswith("।")
+    # must say: outside service, audio not kept, deleted after 30 days, optional, withdrawable
+    for phrase in ("বাইরের সেবায়", "অডিও আমরা রাখি না", "৩০ দিন", "ঐচ্ছিক", "প্রত্যাহার"):
+        assert phrase in t.body["bn"], phrase
+    for phrase in ("outside service", "do not keep the audio", "30 days", "optional", "withdraw"):
+        assert phrase in t.body["en"], phrase
+    # honesty: never claim end-to-end encryption for a path a cloud service can read
+    assert "end-to-end" not in t.body["en"].lower()
 
 
 def test_consent_lookup_and_unknown_inputs():

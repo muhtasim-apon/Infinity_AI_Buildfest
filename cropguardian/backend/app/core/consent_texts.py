@@ -12,11 +12,15 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal
 
-Purpose = Literal["service", "training_use", "push_alerts"]
+Purpose = Literal["service", "training_use", "push_alerts", "voice_processing"]
 Locale = Literal["bn", "en"]
 
 CURRENT_VERSION = "consent-v1"
+# Asked at registration (and listed in settings). The registration form binds exactly these three.
 PURPOSES: tuple[Purpose, ...] = ("service", "training_use", "push_alerts")
+# Asked only where the feature is first used, with its own text version (DECISIONS D-043).
+VOICE_PURPOSE: Purpose = "voice_processing"
+VOICE_VERSION = "voice-v1"
 
 
 @dataclass(frozen=True)
@@ -80,7 +84,31 @@ _V1: dict[Purpose, ConsentText] = {
     ),
 }
 
-_BY_VERSION: dict[str, dict[Purpose, ConsentText]] = {CURRENT_VERSION: _V1}
+_VOICE_V1: dict[Purpose, ConsentText] = {
+    "voice_processing": ConsentText(
+        purpose="voice_processing",
+        required=False,
+        default_granted=False,
+        title={"bn": "কথা বলে প্রশ্ন করা", "en": "Asking by voice"},
+        body={
+            "bn": (
+                "আপনার কথা লেখায় বদলাতে একটি বাইরের সেবায় যাবে। অডিও আমরা রাখি না। "
+                "লেখাটা ৩০ দিন পরে মুছে যায়। এটি ঐচ্ছিক। না চাইলে লিখে প্রশ্ন করতে পারবেন, "
+                "আর যেকোনো সময় সম্মতি প্রত্যাহার করতে পারবেন।"
+            ),
+            "en": (
+                "Your voice goes to an outside service to be turned into text. We do not keep the "
+                "audio. The text is deleted after 30 days. This is optional. You can type your "
+                "question instead, and you can withdraw consent at any time."
+            ),
+        },
+    ),
+}
+
+_BY_VERSION: dict[str, dict[Purpose, ConsentText]] = {
+    CURRENT_VERSION: _V1,
+    VOICE_VERSION: _VOICE_V1,
+}
 
 
 class UnknownConsentError(ValueError):
